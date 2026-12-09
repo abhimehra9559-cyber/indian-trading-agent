@@ -7,6 +7,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from tradingagents.utils.ticker import normalize_ticker
 
 # --- Stock Universes ---
+# Symbols are Yahoo's current NSE tickers. Companies get renamed and demerged
+# (TATAMOTORS -> TMPV + TMCV in 2025, ZOMATO -> ETERNAL), and yfinance returns
+# nothing for a retired symbol, so the stock is silently skipped by every scan.
 
 NIFTY_50 = [
     "ADANIENT", "ADANIPORTS", "APOLLOHOSP", "ASIANPAINT", "AXISBANK",
@@ -17,7 +20,7 @@ NIFTY_50 = [
     "ITC", "INDUSINDBK", "INFY", "JSWSTEEL", "KOTAKBANK",
     "LT", "M&M", "MARUTI", "NESTLEIND", "NTPC",
     "ONGC", "POWERGRID", "RELIANCE", "SBILIFE", "SBIN",
-    "SUNPHARMA", "TCS", "TATACONSUM", "TATAMOTORS", "TATASTEEL",
+    "SUNPHARMA", "TCS", "TATACONSUM", "TMPV", "TATASTEEL",
     "TECHM", "TITAN", "TRENT", "ULTRACEMCO", "WIPRO",
 ]
 
@@ -41,13 +44,13 @@ NIFTY_100 = NIFTY_50 + NIFTY_NEXT_50
 # We'll use NIFTY 100 + additional BSE-listed stocks
 BSE_ADDITIONAL = [
     "ADANIGREEN", "ADANIPOWER", "ALKEM", "ATUL", "APLAPOLLO",
-    "ASTRAL", "AARTI", "BALKRISIND", "BATAINDIA", "BHARATFORG",
+    "ASTRAL", "AARTIIND", "BALKRISIND", "BATAINDIA", "BHARATFORG",
     "BIOCON", "CANFINHOME", "CGPOWER", "CUMMINSIND", "DEEPAKNTR",
     "DELHIVERY", "DIXON", "ESCORTS", "EXIDEIND", "FEDERALBNK",
-    "FORTIS", "GLENMARK", "GMRINFRA", "GNFC", "GSPL",
+    "FORTIS", "GLENMARK", "GMRAIRPORT", "GNFC", "GSPLTRANS",
     "HAL", "HDFCAMC", "HINDPETRO", "IDFCFIRSTB", "IEX",
-    "INDIANB", "INDIAMART", "IPCA", "JUBLFOOD", "KALYANKJIL",
-    "KEI", "L&TFH", "LALPATHLAB", "LICHSGFIN", "LINDEINDIA",
+    "INDIANB", "INDIAMART", "IPCALAB", "JUBLFOOD", "KALYANKJIL",
+    "KEI", "LTF", "LALPATHLAB", "LICHSGFIN", "LINDEINDIA",
     "LTTS", "M&MFIN", "MFSL", "METROPOLIS", "MPHASIS",
     "MRF", "MUTHOOTFIN", "NAM-INDIA", "NATIONALUM", "NAVINFLUOR",
     "PERSISTENT", "PETRONET", "PIIND", "PRESTIGE", "PVRINOX",
@@ -55,7 +58,7 @@ BSE_ADDITIONAL = [
     "SRF", "STARHEALTH", "SUNDARMFIN", "SUPREMEIND", "SYNGENE",
     "TATACHEM", "TATACOMM", "TATAELXSI", "TATAPOWER", "TORNTPOWER",
     "TRIDENT", "TTML", "UBL", "UNITDSPR", "UPL",
-    "VOLTAS", "WHIRLPOOL", "YESBANK", "ZEEL", "ZOMATO",
+    "VOLTAS", "WHIRLPOOL", "YESBANK", "ZEEL", "TMCV",
 ]
 
 BSE_250 = NIFTY_100 + BSE_ADDITIONAL
